@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nadesh Dental Clinic | Gentle & Modern Dental Care in Nagercoil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dentalBlue: {
+              50: '#f0f8ff',
+              100: '#e0f0fe',
+              200: '#bae0fd',
+              500: '#2589bd',
+              600: '#18709e',
+              700: '#135a80',
+              900: '#0d3b54',
+            },
+            calmGreen: {
+              50: '#f1f9f6',
+              100: '#dcf2ea',
+              200: '#bce5d6',
+              500: '#2a9d7c',
+              600: '#207d63',
+              700: '#196450',
+            },
+            cleanWhite: '#ffffff',
+            softSlate: '#f8fafc'
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(37, 137, 189, 0.08)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .spa-section {
+      animation: fadeIn 0.35s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-dentalBlue-100 selection:text-dentalBlue-900">
+
+  <!-- Inline SVG Fallback Script Helper -->
+  <script>
+    const SVG_PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e0f0fe"/>
+            <stop offset="100%" stop-color="#dcf2ea"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#bg)"/>
+        <g transform="translate(260, 140)" fill="none" stroke="#18709e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 10 C22 10 10 24 10 42 C10 62 20 75 24 98 C26 108 32 112 36 104 C40 94 40 85 40 85 C40 85 40 94 44 104 C48 112 54 108 56 98 C60 75 70 62 70 42 C70 24 58 10 40 10 Z" fill="#ffffff"/>
+          <path d="M28 32 Q40 42 52 32" stroke="#2a9d7c" stroke-width="3"/>
+        </g>
+        <text x="300" y="285" font-family="sans-serif" font-size="16" font-weight="600" fill="#135a80" text-anchor="middle">Nadesh Dental Clinic</text>
+      </svg>
+    `);
+  </script>
+
+  <!-- Cloud Connection Alert Banner (Only shows if Firestore rules block read/write) -->
+  <div id="firebaseSetupBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs font-medium">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div id="firebaseSetupBannerText">
+        <strong>Firestore Connection Notice:</strong> Unable to reach Cloud Firestore. Ensure your Firestore Database is created and its Rules allow read/write access. Currently using local fallback storage.
+      </div>
+      <button onclick="document.getElementById('firebaseSetupBanner').classList.add('hidden')" class="px-2.5 py-1 rounded bg-slate-900 text-white text-[11px] font-semibold shrink-0">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Patient Cancellation Alert Banner -->
+  <div id="patientCancellationBanner" class="hidden bg-red-600 text-white px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0 text-red-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <p id="patientCancellationBannerText" class="font-medium"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="navigateTo('booking'); dismissCancellationBanner();" class="px-3.5 py-1.5 rounded-lg bg-white text-red-700 font-bold text-xs hover:bg-red-50 transition">
+          Reschedule Now
+        </button>
+        <button onclick="dismissCancellationBanner()" class="px-2.5 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-xs font-semibold transition">
+          Dismiss
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Info Bar -->
+  <div class="bg-dentalBlue-900 text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-2 text-dentalBlue-100 text-center sm:text-left">
+        <svg class="w-4 h-4 text-calmGreen-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>1144, 260, Rajakkamangalam Rd, Thalavaipuram, Simon Nagar, Nagercoil, TN 629004 (5CCF+FR)</span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="tel:+919488389779" class="hover:text-calmGreen-200 transition flex items-center gap-1 font-medium">
+          <span>Clinic Desk: +91 94883 89779</span>
+        </a>
+        <span class="text-dentalBlue-500">|</span>
+        <span id="cloudSyncIndicator" class="flex items-center gap-1.5 text-calmGreen-200 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-calmGreen-500"></span>
+          <span>Connecting Cloud...</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-dentalBlue-500 to-calmGreen-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4C8.5 4 6 6.5 6 10c0 3.5 1.8 5.8 2.5 9.5.3 1.5 1.5 2 2.2.8.6-1 1.3-2.3 1.3-2.3s.7 1.3 1.3 2.3c.7 1.2 1.9.7 2.2-.8C16.2 15.8 18 13.5 18 10c0-3.5-2.5-6-6-6z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-heading font-bold text-lg sm:text-xl text-dentalBlue-900 leading-tight">Nadesh Dental Clinic</span>
+            <span class="block text-xs text-calmGreen-600 font-medium">Simon Nagar, Nagercoil Dental Hospital</span>
+          </div>
+        </button>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-2">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-dentalBlue-50 text-dentalBlue-700">
+            Home
+          </button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Treatments &amp; Checkups
+          </button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            About &amp; Reviews
+          </button>
+          <button data-nav="status" onclick="navigateTo('status')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+            <span>Track Booking</span>
+            <span id="navCancelledBadge" class="hidden w-2 h-2 rounded-full bg-red-500"></span>
+          </button>
+          <button data-nav="admin" onclick="navigateTo('admin')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-dentalBlue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>Admin</span>
+          </button>
+          <button data-nav="booking" onclick="navigateTo('booking')" class="ml-1 px-5 py-2.5 rounded-xl text-sm font-semibold bg-calmGreen-500 hover:bg-calmGreen-600 text-white shadow-sm transition">
+            Book Appointment
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu();" class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-dentalBlue-50 text-dentalBlue-700">
+        Home
+      </button>
+      <button data-nav="services" onclick="navigateTo('services'); toggleMobileMenu();" class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600">
+        Treatments &amp; Checkups
+      </button>
+      <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu();" class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600">
+        About &amp; Reviews
+      </button>
+      <button data-nav="status" onclick="navigateTo('status'); toggleMobileMenu();" class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600">
+        Track Booking &amp; Notifications
+      </button>
+      <button data-nav="admin" onclick="navigateTo('admin'); toggleMobileMenu();" class="nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-600">
+        Admin Portal
+      </button>
+      <button data-nav="booking" onclick="navigateTo('booking'); toggleMobileMenu();" class="block w-full text-center mt-2 px-4 py-3 rounded-xl text-sm font-semibold bg-calmGreen-500 text-white">
+        Book Appointment
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- 1. HERO / HOME SECTION -->
+    <section id="section-home" class="spa-section">
+      <div class="relative overflow-hidden bg-gradient-to-br from-dentalBlue-50 via-white to-calmGreen-50 py-12 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-calmGreen-100 text-calmGreen-700 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-calmGreen-500"></span>
+                <span>Nadesh Dental Clinic • Simon Nagar, Nagercoil</span>
+              </div>
+
+              <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-dentalBlue-900 leading-tight">
+                Gentle, Pain-Free Dental Care for <span class="text-dentalBlue-500">Healthy</span> &amp; <span class="text-calmGreen-600">Confident Smiles</span>
+              </h1>
+
+              <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                At Nadesh Dental Clinic on Rajakkamangalam Road, Thalavaipuram, we deliver thorough general check ups, gentle root canal treatments, and preventive dental care in a calm, welcoming hospital environment.
+              </p>
+
+              <!-- CTA Buttons -->
+              <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                <button onclick="navigateTo('booking')" class="px-7 py-4 rounded-2xl bg-dentalBlue-600 hover:bg-dentalBlue-700 text-white font-semibold text-base shadow-soft transition flex items-center justify-center gap-2">
+                  <span>Book Appointment (WhatsApp / SMS)</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                  </svg>
+                </button>
+                <button onclick="navigateTo('status')" class="px-7 py-4 rounded-2xl bg-white hover:bg-dentalBlue-50 text-dentalBlue-800 border border-dentalBlue-200 font-semibold text-base transition flex items-center justify-center gap-2">
+                  <span>Check Appointment Status</span>
+                </button>
+              </div>
+
+              <!-- Quick Location & Rating Badge -->
+              <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-slate-600">
+                <div class="flex items-center gap-2">
+                  <div class="flex text-amber-400">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-slate-300">★</span>
+                  </div>
+                  <span class="font-semibold text-slate-800">4.0 Rating</span>
+                  <span>("His work was fully satisfied" — Revathi Rajen)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Image Card -->
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-dentalBlue-100">
+                <img
+                  src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+                  alt="Nadesh Dental Clinic Interior in Nagercoil"
+                  onerror="this.onerror=null;this.src=SVG_PLACEHOLDER;"
+                  class="w-full h-80 sm:h-96 object-cover"
+                />
+                <div class="bg-white p-5">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <p class="text-xs font-semibold uppercase tracking-wider text-calmGreen-600">Nadesh Dental Clinic Address</p>
+                      <p class="text-sm font-medium text-slate-800 mt-1">
+                        1144, 260, Rajakkamangalam Rd, Thalavaipuram, Simon Nagar, Nagercoil, Tamil Nadu 629004
+                      </p>
+                      <p class="text-xs text-slate-500 mt-1">Plus Code: 5CCF+FR Nagercoil • Phone: +91 94883 89779</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Highlight Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100 hover:border-dentalBlue-200 transition">
+              <div class="w-12 h-12 rounded-xl bg-dentalBlue-50 text-dentalBlue-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-lg text-dentalBlue-900">Thorough General Check Ups</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Complete oral diagnostics, cavity screening, gum evaluation, and personalized hygiene guidance for families.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100 hover:border-calmGreen-200 transition">
+              <div class="w-12 h-12 rounded-xl bg-calmGreen-50 text-calmGreen-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-lg text-dentalBlue-900">Precision Root Canal Care</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Comfortable, tooth-preserving root canal therapy performed with careful pain management and sterile instruments.
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100 hover:border-dentalBlue-200 transition">
+              <div class="w-12 h-12 rounded-xl bg-dentalBlue-50 text-dentalBlue-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-lg text-dentalBlue-900">Real-Time Cloud Sync</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Bookings from any phone sync instantly to the clinic dashboard with WhatsApp &amp; SMS alerts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ITEM / SERVICE CATALOG SECTION -->
+    <section id="section-services" class="spa-section hidden py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-calmGreen-600 bg-calmGreen-50 px-3 py-1 rounded-full">Nadesh Dental Clinic Services</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-dentalBlue-900 mt-3">
+            Dental Treatments &amp; Checkups
+          </h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">
+            Filter by category to browse our treatments, or select any card to book your visit directly.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="filterTabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10"></div>
+
+        <!-- Services Grid -->
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE BOOKING / CONTACT FORM SECTION -->
+    <section id="section-booking" class="spa-section hidden py-14 bg-gradient-to-b from-dentalBlue-50/60 to-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Clinic Contact Card -->
+          <div class="lg:col-span-5 bg-dentalBlue-900 text-white rounded-3xl p-8 shadow-xl space-y-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-calmGreen-200">Nadesh Dental Clinic</span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold mt-2">Schedule Your Dental Visit</h2>
+              <p class="text-dentalBlue-100 text-sm mt-2 leading-relaxed">
+                Submit your appointment details below to save your booking in real time and send it directly to Nadesh Dental Clinic via WhatsApp or SMS.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2 border-t border-dentalBlue-700/80 text-sm">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-calmGreen-200 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <div>
+                  <p class="font-semibold text-white">Clinic Location</p>
+                  <p class="text-dentalBlue-100 mt-0.5">1144, 260, Rajakkamangalam Rd, Thalavaipuram, Simon Nagar, Nagercoil, Tamil Nadu 629004</p>
+                  <p class="text-xs text-calmGreen-200 mt-1">Google Plus Code: 5CCF+FR Nagercoil</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-calmGreen-200 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <div>
+                  <p class="font-semibold text-white">Clinic Phone, WhatsApp &amp; SMS</p>
+                  <p class="text-dentalBlue-100 mt-0.5">Clinic Desk: +91 94883 89779</p>
+                  <p class="text-dentalBlue-100">Booking / SMS Line: +91 63810 47385</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a
+                href="https://maps.google.com/?q=1144,+260,+Rajakkamangalam+Rd,+Thalavaipuram,+Simon+Nagar,+Nagercoil,+Tamil+Nadu+629004"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition"
+              >
+                <svg class="w-4 h-4 text-calmGreen-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                </svg>
+                <span>Open Directions on Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-100">
+            <h3 class="font-heading text-xl font-bold text-dentalBlue-900 mb-6">Patient Appointment Request</h3>
+
+            <form id="bookingForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="patientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                  <input
+                    type="text"
+                    id="patientName"
+                    required
+                    placeholder="e.g. Revathi Rajen"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="patientPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your WhatsApp / SMS Number *</label>
+                  <input
+                    type="tel"
+                    id="patientPhone"
+                    required
+                    placeholder="e.g. +91 98765 43210"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm transition"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="categorySelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Treatment Category *</label>
+                  <select
+                    id="categorySelect"
+                    onchange="populateServiceDropdown()"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm bg-white transition"
+                  ></select>
+                </div>
+
+                <div>
+                  <label for="serviceSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Specific Procedure *</label>
+                  <select
+                    id="serviceSelect"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm bg-white transition"
+                  ></select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="preferredDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Date *</label>
+                  <input
+                    type="date"
+                    id="preferredDate"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="preferredTime" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Time Slot</label>
+                  <select
+                    id="preferredTime"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm bg-white transition"
+                  >
+                    <option value="Morning (9:30 AM - 1:00 PM)">Morning (9:30 AM - 1:00 PM)</option>
+                    <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
+                    <option value="Evening (5:00 PM - 8:30 PM)">Evening (5:00 PM - 8:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="patientNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Symptoms or Additional Notes</label>
+                <textarea
+                  id="patientNotes"
+                  rows="3"
+                  placeholder="Describe any tooth pain, sensitivity, or routine checkup requirements..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm transition"
+                ></textarea>
+              </div>
+
+              <div id="bookingSavedNotice" class="hidden text-xs font-medium text-calmGreen-700 bg-calmGreen-50 border border-calmGreen-200 rounded-xl px-4 py-3"></div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button
+                  type="button"
+                  id="submitWhatsAppBtn"
+                  onclick="handleBookingSubmit('whatsapp')"
+                  class="w-full py-4 px-5 rounded-2xl bg-calmGreen-500 hover:bg-calmGreen-600 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                  <span>Book &amp; Send WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="submitSmsBtn"
+                  onclick="handleBookingSubmit('sms')"
+                  class="w-full py-4 px-5 rounded-2xl bg-dentalBlue-600 hover:bg-dentalBlue-700 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                  </svg>
+                  <span>Book &amp; Send SMS</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT / HIGHLIGHTS SECTION -->
+    <section id="section-about" class="spa-section hidden py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-100">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-dentalBlue-600 bg-dentalBlue-50 px-3 py-1 rounded-full">About Nadesh Dental Clinic</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-dentalBlue-900">
+              Dedicated to Patient Comfort &amp; Clinical Excellence in Nagercoil
+            </h2>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              Nadesh Dental Clinic is situated in Thalavaipuram, Simon Nagar along Rajakkamangalam Road, serving families across Nagercoil with attentive, gentle, and reliable dental care. From routine general check ups to root canal treatments, every visit focuses on comfort, hygiene, and long-term oral health.
+            </p>
+            <div class="bg-softSlate p-4 rounded-2xl border border-slate-200/70 space-y-1.5 text-sm">
+              <p class="font-semibold text-dentalBlue-900">Full Address &amp; Coordinates:</p>
+              <p class="text-slate-600">1144, 260, Rajakkamangalam Rd, Thalavaipuram, Simon Nagar, Nagercoil, Tamil Nadu 629004</p>
+              <p class="text-slate-600">Plus Code: <span class="font-medium text-slate-800">5CCF+FR Nagercoil, Tamil Nadu</span> • Clinic Phone: <span class="font-medium text-slate-800">+91 94883 89779</span></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80"
+              alt="Nadesh Dental Clinic Consultation and Equipment"
+              onerror="this.onerror=null;this.src=SVG_PLACEHOLDER;"
+              class="w-full h-80 object-cover rounded-2xl shadow-md"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-gradient-to-br from-dentalBlue-600 to-dentalBlue-700 text-white p-6 rounded-2xl shadow-md text-center">
+            <p class="font-heading text-3xl sm:text-4xl font-extrabold">4.0 ★</p>
+            <p class="text-dentalBlue-100 text-xs sm:text-sm font-medium mt-1">Google Clinic Rating</p>
+          </div>
+          <div class="bg-gradient-to-br from-calmGreen-500 to-calmGreen-600 text-white p-6 rounded-2xl shadow-md text-center">
+            <p class="font-heading text-3xl sm:text-4xl font-extrabold">100%</p>
+            <p class="text-calmGreen-50 text-xs sm:text-sm font-medium mt-1">Sterilized Equipment</p>
+          </div>
+          <div class="bg-white border border-dentalBlue-100 p-6 rounded-2xl shadow-card text-center">
+            <p class="font-heading text-3xl sm:text-4xl font-extrabold text-dentalBlue-900">3+</p>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium mt-1">Core Dental Categories</p>
+          </div>
+          <div class="bg-white border border-calmGreen-100 p-6 rounded-2xl shadow-card text-center">
+            <p class="font-heading text-3xl sm:text-4xl font-extrabold text-calmGreen-600">629004</p>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium mt-1">Simon Nagar, Nagercoil</p>
+          </div>
+        </div>
+
+        <div class="bg-calmGreen-50/80 border border-calmGreen-200 rounded-3xl p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-white text-calmGreen-700 text-xs font-bold shadow-xs">Google Patient Review</span>
+                <span class="text-amber-500 font-bold text-sm">★★★★★</span>
+              </div>
+              <blockquote class="font-heading text-xl sm:text-2xl font-bold text-dentalBlue-900">
+                "His work was fully satisfied."
+              </blockquote>
+              <p class="text-sm text-slate-600">
+                — <span class="font-semibold text-slate-800">Revathi Rajen</span> (Local Guide · 12 reviews)
+              </p>
+            </div>
+            <div class="shrink-0">
+              <button onclick="navigateTo('booking')" class="px-6 py-3.5 rounded-xl bg-dentalBlue-600 hover:bg-dentalBlue-700 text-white text-sm font-semibold shadow-sm transition">
+                Book Your Consultation
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PATIENT BOOKING TRACKER & NOTIFICATIONS SECTION -->
+    <section id="section-status" class="spa-section hidden py-14 bg-gradient-to-b from-dentalBlue-50/50 to-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-dentalBlue-600 bg-dentalBlue-50 px-3 py-1 rounded-full">Patient Status &amp; Alerts</span>
+          <h2 class="font-heading text-3xl font-extrabold text-dentalBlue-900 mt-3">Check Your Appointment Status</h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Enter your mobile number or Booking ID (e.g., <span class="font-mono font-semibold text-slate-800">NDC-1001</span>) to view live appointment confirmation or cancellation notices from Nadesh Dental Clinic.
+          </p>
+        </div>
+
+        <!-- Lookup Input -->
+        <div class="bg-white p-6 rounded-3xl shadow-soft border border-slate-100">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="patientLookupInput"
+              oninput="renderPatientStatusResults()"
+              placeholder="Search by Booking ID (e.g. NDC-1001), Name, or Mobile Number..."
+              class="flex-grow px-4 py-3.5 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm"
+            />
+            <button
+              onclick="renderPatientStatusResults()"
+              class="px-6 py-3.5 rounded-xl bg-dentalBlue-600 hover:bg-dentalBlue-700 text-white font-semibold text-sm transition shrink-0"
+            >
+              Check Status
+            </button>
+          </div>
+        </div>
+
+        <!-- Results & Cancellation Notices List -->
+        <div id="patientStatusResults" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN LOGIN & APPOINTMENT DASHBOARD SECTION -->
+    <section id="section-admin" class="spa-section hidden py-14 bg-gradient-to-b from-slate-100/70 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Admin Login Card (Visible when logged out) -->
+        <div id="adminLoginView" class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-soft border border-slate-200">
+          <div class="text-center mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-dentalBlue-50 text-dentalBlue-600 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </div>
+            <h2 class="font-heading text-2xl font-extrabold text-dentalBlue-900">Clinic Admin Portal</h2>
+            <p class="text-slate-500 text-sm mt-1">Sign in to view all live bookings across devices, timings, and send WhatsApp/SMS alerts.</p>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <div>
+              <label for="adminUsername" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Admin Username</label>
+              <input
+                type="text"
+                id="adminUsername"
+                required
+                placeholder="admin"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm transition"
+              />
+            </div>
+
+            <div>
+              <label for="adminPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                required
+                placeholder="••••••••"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-dentalBlue-500 focus:ring-2 focus:ring-dentalBlue-100 outline-none text-sm transition"
+              />
+            </div>
+
+            <div id="adminLoginError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+              Invalid credentials. Please check your username and password.
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-dentalBlue-600 hover:bg-dentalBlue-700 text-white font-semibold text-sm shadow-sm transition"
+            >
+              Sign In to Dashboard
+            </button>
+          </form>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
+            Clinic Credentials: <span class="font-semibold text-slate-700">admin</span> / <span class="font-semibold text-slate-700">nadesh123</span>
+          </div>
+        </div>
+
+        <!-- Admin Dashboard View (Visible when authenticated) -->
+        <div id="adminDashboardView" class="hidden space-y-8">
+          <!-- Dashboard Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-card border border-slate-100">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-calmGreen-600 bg-calmGreen-50 px-3 py-1 rounded-full">Nadesh Dental Clinic • Live Roster</span>
+                <span id="adminSyncBadge" class="text-xs font-semibold text-dentalBlue-700 bg-dentalBlue-50 px-2.5 py-1 rounded-full">Firebase Live Sync Active</span>
+              </div>
+              <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-dentalBlue-900 mt-2">Booked Appointments Overview</h2>
+              <p class="text-slate-500 text-sm mt-0.5">All patient appointments submitted from any phone or computer appear here automatically.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="manualRefreshBookings()" class="px-4 py-2.5 rounded-xl bg-dentalBlue-50 text-dentalBlue-700 hover:bg-dentalBlue-100 text-xs font-semibold transition">
+                ↻ Refresh Now
+              </button>
+              <button onclick="navigateTo('booking')" class="px-4 py-2.5 rounded-xl bg-calmGreen-50 text-calmGreen-700 hover:bg-calmGreen-100 text-xs font-semibold transition">
+                + Add Walk-in Booking
+              </button>
+              <button onclick="handleAdminLogout()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Booking Metrics Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-gradient-to-br from-dentalBlue-600 to-dentalBlue-700 text-white p-6 rounded-2xl shadow-md">
+              <p class="text-dentalBlue-100 text-xs font-semibold uppercase tracking-wider">Total Booked Patients</p>
+              <p id="statTotalBookings" class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">0</p>
+              <p class="text-dentalBlue-100 text-xs mt-1">All synced appointments</p>
+            </div>
+
+            <div class="bg-white border border-slate-100 p-6 rounded-2xl shadow-card">
+              <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Today's Appointments</p>
+              <p id="statTodayBookings" class="font-heading text-3xl sm:text-4xl font-extrabold text-calmGreen-600 mt-2">0</p>
+              <p class="text-slate-400 text-xs mt-1">Scheduled for today</p>
+            </div>
+
+            <div class="bg-white border border-slate-100 p-6 rounded-2xl shadow-card">
+              <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Root Canal Cases</p>
+              <p id="statRootCanalCount" class="font-heading text-3xl sm:text-4xl font-extrabold text-dentalBlue-900 mt-2">0</p>
+              <p class="text-slate-400 text-xs mt-1">Endodontic bookings</p>
+            </div>
+
+            <div class="bg-white border border-slate-100 p-6 rounded-2xl shadow-card">
+              <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Cancelled Bookings</p>
+              <p id="statCancelledCount" class="font-heading text-3xl sm:text-4xl font-extrabold text-red-600 mt-2">0</p>
+              <p class="text-slate-400 text-xs mt-1">Patients notified</p>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="bg-white p-5 rounded-2xl shadow-card border border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="w-full sm:w-80 relative">
+              <input
+                type="text"
+                id="adminSearchInput"
+                oninput="renderAdminBookingsTable()"
+                placeholder="Search by patient name, phone, or treatment..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-dentalBlue-500 outline-none text-sm"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <select
+                id="adminStatusFilter"
+                onchange="renderAdminBookingsTable()"
+                class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-dentalBlue-500 w-full sm:w-auto"
+              >
+                <option value="All">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Booked Customers Table -->
+          <div class="bg-white rounded-3xl shadow-soft border border-slate-100 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-dentalBlue-50/70 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-dentalBlue-900">
+                    <th class="py-4 px-5"># / ID</th>
+                    <th class="py-4 px-5">Patient Details</th>
+                    <th class="py-4 px-5">Category &amp; Treatment</th>
+                    <th class="py-4 px-5">Date &amp; Timing</th>
+                    <th class="py-4 px-5">Clinical Notes</th>
+                    <th class="py-4 px-5">Status</th>
+                    <th class="py-4 px-5 text-right">Actions &amp; Alerts</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cancellation Reason & Patient Notification Modal (Supports WhatsApp & SMS) -->
+  <div id="cancelModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-5 animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-2.5 py-1 rounded-full">Cancel &amp; Notify Patient</span>
+          <h3 class="font-heading text-xl font-extrabold text-dentalBlue-900 mt-2">Cancel Appointment</h3>
+        </div>
+        <button onclick="closeCancelModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cancelModalSummary" class="bg-softSlate p-4 rounded-2xl border border-slate-200/80 text-xs space-y-1 text-slate-700"></div>
+
+      <div>
+        <label for="cancelReasonInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+          Reason for Cancellation (Sent to Patient) *
+        </label>
+        <select
+          id="cancelReasonSelect"
+          onchange="syncCancelReasonInput()"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white mb-2.5 outline-none focus:border-dentalBlue-500"
+        >
+          <option value="Doctor unavailable due to an emergency dental procedure.">Doctor unavailable due to an emergency dental procedure.</option>
+          <option value="Clinic schedule adjustment — please reschedule for the next available slot.">Clinic schedule adjustment — please reschedule for the next available slot.</option>
+          <option value="Requested by patient over phone call.">Requested by patient over phone call.</option>
+          <option value="Custom">Other (Write custom message below)...</option>
+        </select>
+        <textarea
+          id="cancelReasonInput"
+          rows="2"
+          required
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-dentalBlue-500 outline-none text-sm"
+        >Doctor unavailable due to an emergency dental procedure.</textarea>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="confirmCancelAndNotify('whatsapp')"
+            class="py-3 px-3.5 rounded-xl bg-calmGreen-500 hover:bg-calmGreen-600 text-white font-semibold text-xs shadow-sm transition flex items-center justify-center gap-1.5"
+          >
+            <span>Cancel &amp; Send WhatsApp</span>
+          </button>
+          <button
+            type="button"
+            onclick="confirmCancelAndNotify('sms')"
+            class="py-3 px-3.5 rounded-xl bg-dentalBlue-600 hover:bg-dentalBlue-700 text-white font-semibold text-xs shadow-sm transition flex items-center justify-center gap-1.5"
+          >
+            <span>Cancel &amp; Send SMS</span>
+          </button>
+        </div>
+        <button
+          type="button"
+          onclick="confirmCancelAndNotify('none')"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition"
+        >
+          Cancel Only (Sync Cloud &amp; On-Site Alert)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+        <div>
+          <span class="font-heading font-bold text-dentalBlue-900">Nadesh Dental Clinic</span> — 1144, 260, Rajakkamangalam Rd, Thalavaipuram, Nagercoil, TN 629004
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="tel:+919488389779" class="hover:text-dentalBlue-600 transition">Call: +91 94883 89779</a>
+          <span>•</span>
+          <button onclick="navigateTo('status')" class="text-dentalBlue-600 font-semibold hover:underline">Track Booking</button>
+          <span>•</span>
+          <button onclick="navigateTo('admin')" class="text-slate-500 hover:text-dentalBlue-700 font-medium">Staff Login</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase Modular SDK + SPA, Catalog, SMS/WhatsApp & Admin Engine -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // Nadesh Dental Clinic Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCda2u52NkdNRhpn6c3uJ7SjQ50vdPx2Vg",
+      authDomain: "nadesh-dental-clinic.firebaseapp.com",
+      projectId: "nadesh-dental-clinic",
+      storageBucket: "nadesh-dental-clinic.firebasestorage.app",
+      messagingSenderId: "1054994935896",
+      appId: "1:1054994935896:web:bb96fc89d83e0b1174da2d",
+      measurementId: "G-TJ333DYYGD"
+    };
+
+    const CLINIC_PHONE = "916381047385";
+    const FALLBACK_STORAGE_KEY = "nadesh_dental_bookings_fallback_v1";
+    const ADMIN_SESSION_KEY = "nadesh_admin_authenticated";
+    const COLLECTION_NAME = "nadesh_appointments";
+
+    // In-memory live cache of bookings synced from Firestore (or fallback storage)
+    let liveBookings = [];
+    let isFirebaseReady = false;
+    let db = null;
+    let activeCategory = "All";
+    let pendingCancelBookingId = null;
+
+    // Dental Catalog Data Array (No prices or amounts)
+    const dentalServices = [
+      {
+        id: "gc-1",
+        name: "Comprehensive General Check Up",
+        category: "General Check Up",
+        image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80",
+        description: "Full-mouth clinical examination, gum health screening, cavity assessment, and personalized oral care consultation."
+      },
+      {
+        id: "gc-2",
+        name: "Ultrasonic Scaling & Oral Prophylaxis",
+        category: "General Check Up",
+        image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80",
+        description: "Gentle tartar and plaque removal followed by enamel polishing to prevent gum inflammation and bad breath."
+      },
+      {
+        id: "rc-1",
+        name: "Single-Sitting Painless Root Canal",
+        category: "Root Canal",
+        image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80",
+        description: "Advanced rotary endodontic procedure to eliminate deep tooth infection and relieve severe toothache in one visit."
+      },
+      {
+        id: "rc-2",
+        name: "Multi-Root Molar Root Canal & Crown Prep",
+        category: "Root Canal",
+        image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+        description: "Precision canal disinfection and biocompatible filling for damaged back molars, restoring full chewing strength."
+      },
+      {
+        id: "ck-1",
+        name: "Routine Dental Checkup",
+        category: "Checkup",
+        image: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80",
+        description: "Scheduled preventive checkup to monitor existing fillings, crowns, and early signs of enamel wear."
+      },
+      {
+        id: "ck-2",
+        name: "Pediatric & Family Dental Checkup",
+        category: "Checkup",
+        image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+        description: "Friendly, anxiety-free dental checkup for children and seniors, including fluoride protection advice."
+      }
+    ];
+
+    function getDefaultBookings() {
+      const todayStr = new Date().toISOString().split("T")[0];
+      return [
+        {
+          id: "NDC-1001",
+          name: "Revathi Rajen",
+          phone: "+91 98421 55410",
+          category: "General Check Up",
+          procedure: "Comprehensive General Check Up",
+          date: todayStr,
+          time: "Morning (9:30 AM - 1:00 PM)",
+          notes: "Routine oral examination and gum check.",
+          status: "Confirmed",
+          cancelReason: "",
+          cancelledAt: "",
+          createdAt: "09:15 AM",
+          timestamp: Date.now() - 3000
+        }
+      ];
+    }
+
+    function updateSyncStatusUI(mode, errorMsg = "") {
+      const indicator = document.getElementById("cloudSyncIndicator");
+      const adminBadge = document.getElementById("adminSyncBadge");
+      const setupBanner = document.getElementById("firebaseSetupBanner");
+      const setupBannerText = document.getElementById("firebaseSetupBannerText");
+
+      if (mode === "cloud") {
+        indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-calmGreen-500 animate-pulse"></span><span>Cloud Sync Live</span>`;
+        if (adminBadge) {
+          adminBadge.textContent = "Firebase Live Sync Active";
+          adminBadge.className = "text-xs font-semibold text-calmGreen-700 bg-calmGreen-50 px-2.5 py-1 rounded-full";
+        }
+        setupBanner.classList.add("hidden");
+      } else {
+        indicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Local Fallback Mode</span>`;
+        if (adminBadge) {
+          adminBadge.textContent = "Local Fallback Mode";
+          adminBadge.className = "text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full";
+        }
+        if (errorMsg) {
+          setupBannerText.innerHTML = `<strong>Firestore Sync Notice:</strong> ${errorMsg}`;
+        }
+        setupBanner.classList.remove("hidden");
+      }
+    }
+
+    // Initialize Firestore Real-Time Listener
+    async function initCloudDatabase() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        isFirebaseReady = true;
+        updateSyncStatusUI("cloud");
+
+        const appointmentsRef = collection(db, COLLECTION_NAME);
+        const q = query(appointmentsRef, orderBy("timestamp", "desc"));
+
+        onSnapshot(q, (snapshot) => {
+          isFirebaseReady = true;
+          updateSyncStatusUI("cloud");
+          liveBookings = snapshot.docs.map(docSnap => ({
+            id: docSnap.id,
+            ...docSnap.data()
+          }));
+          refreshAllBookingViews();
+        }, (err) => {
+          console.error("Firestore listener error:", err);
+          isFirebaseReady = false;
+          const detail = err.code === "permission-denied"
+            ? "Firestore Rules blocked access. Open Firebase Console > Firestore > Rules and set 'allow read, write: if true;'."
+            : "Check your internet connection or Firestore Database status.";
+          updateSyncStatusUI("local", detail);
+          liveBookings = loadFallbackBookings();
+          refreshAllBookingViews();
+        });
+      } catch (e) {
+        console.error("Firebase init failed:", e);
+        isFirebaseReady = false;
+        updateSyncStatusUI("local");
+        liveBookings = loadFallbackBookings();
+        refreshAllBookingViews();
+      }
+    }
+
+    function loadFallbackBookings() {
+      const raw = localStorage.getItem(FALLBACK_STORAGE_KEY);
+      if (!raw) {
+        const defaults = getDefaultBookings();
+        localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(defaults));
+        return defaults;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return getDefaultBookings();
+      }
+    }
+
+    function saveFallbackBookings(list) {
+      localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function refreshAllBookingViews() {
+      checkPatientCancellationAlerts();
+      if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "true") {
+        renderAdminDashboard();
+      }
+      renderPatientStatusResults();
+    }
+
+    // Persist new booking to Firestore (or fallback storage)
+    async function createBookingRecord(bookingRecord) {
+      if (isFirebaseReady && db) {
+        await setDoc(doc(db, COLLECTION_NAME, bookingRecord.id), bookingRecord);
+      } else {
+        liveBookings.unshift(bookingRecord);
+        saveFallbackBookings(liveBookings);
+        refreshAllBookingViews();
+      }
+    }
+
+    // Update booking fields in Firestore (or fallback storage)
+    async function modifyBookingRecord(bookingId, updates) {
+      if (isFirebaseReady && db) {
+        await updateDoc(doc(db, COLLECTION_NAME, bookingId), updates);
+      } else {
+        liveBookings = liveBookings.map(b => b.id === bookingId ? { ...b, ...updates } : b);
+        saveFallbackBookings(liveBookings);
+        refreshAllBookingViews();
+      }
+    }
+
+    // Delete booking record from Firestore (or fallback storage)
+    async function removeBookingRecord(bookingId) {
+      if (isFirebaseReady && db) {
+        await deleteDoc(doc(db, COLLECTION_NAME, bookingId));
+      } else {
+        liveBookings = liveBookings.filter(b => b.id !== bookingId);
+        saveFallbackBookings(liveBookings);
+        refreshAllBookingViews();
+      }
+    }
+
+    // Manual Refresh button in Admin Dashboard
+    window.manualRefreshBookings = async function () {
+      if (isFirebaseReady && db) {
+        const q = query(collection(db, COLLECTION_NAME), orderBy("timestamp", "desc"));
+        const snap = await getDocs(q);
+        liveBookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } else {
+        liveBookings = loadFallbackBookings();
+      }
+      refreshAllBookingViews();
+    };
+
+    function formatPhoneWithCountryCode(rawPhone) {
+      const digits = (rawPhone || "").replace(/\D/g, "");
+      if (digits.length === 10) return "+91" + digits;
+      if (digits.startsWith("91") && digits.length === 12) return "+" + digits;
+      return digits ? "+" + digits : "+" + CLINIC_PHONE;
+    }
+
+    function formatPhoneForWhatsApp(rawPhone) {
+      const digits = (rawPhone || "").replace(/\D/g, "");
+      if (digits.length === 10) return "91" + digits;
+      return digits || CLINIC_PHONE;
+    }
+
+    function buildSmsUrl(phoneNumber, bodyText) {
+      const formattedPhone = formatPhoneWithCountryCode(phoneNumber);
+      const separator = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent) ? "&" : "?";
+      return `sms:${formattedPhone}${separator}body=${encodeURIComponent(bodyText)}`;
+    }
+
+    function checkPatientCancellationAlerts() {
+      const cancelledList = liveBookings.filter(b => b.status === "Cancelled");
+      const navBadge = document.getElementById("navCancelledBadge");
+      const banner = document.getElementById("patientCancellationBanner");
+      const bannerText = document.getElementById("patientCancellationBannerText");
+
+      if (cancelledList.length > 0) {
+        navBadge.classList.remove("hidden");
+        const latestCancelled = cancelledList[0];
+        const dismissedKey = "dismissed_cancel_" + latestCancelled.id + "_" + (latestCancelled.cancelledAt || "");
+
+        if (!sessionStorage.getItem(dismissedKey)) {
+          banner.dataset.dismissKey = dismissedKey;
+          bannerText.innerHTML = `<strong>Appointment Notice (${latestCancelled.id}):</strong> Dear ${latestCancelled.name}, your appointment on <strong>${latestCancelled.date}</strong> (${latestCancelled.time}) was cancelled by Nadesh Dental Clinic. Reason: <em>${latestCancelled.cancelReason || "Schedule update"}</em>`;
+          banner.classList.remove("hidden");
+        }
+      } else {
+        navBadge.classList.add("hidden");
+        banner.classList.add("hidden");
+      }
+    }
+
+    window.dismissCancellationBanner = function () {
+      const banner = document.getElementById("patientCancellationBanner");
+      if (banner.dataset.dismissKey) {
+        sessionStorage.setItem(banner.dataset.dismissKey, "true");
+      }
+      banner.classList.add("hidden");
+    };
+
+    window.navigateTo = function (sectionId) {
+      const sections = document.querySelectorAll(".spa-section");
+      sections.forEach(sec => sec.classList.add("hidden"));
+
+      const target = document.getElementById("section-" + sectionId);
+      if (target) target.classList.remove("hidden");
+
+      const navButtons = document.querySelectorAll(".nav-btn");
+      navButtons.forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add("bg-dentalBlue-50", "text-dentalBlue-700");
+          btn.classList.remove("text-slate-600");
+        } else {
+          btn.classList.remove("bg-dentalBlue-50", "text-dentalBlue-700");
+          btn.classList.add("text-slate-600");
+        }
+      });
+
+      if (sectionId === "admin") syncAdminView();
+      if (sectionId === "status") renderPatientStatusResults();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleMobileMenu = function () {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    };
+
+    function getCategories() {
+      const cats = new Set(dentalServices.map(item => item.category));
+      return ["All", ...Array.from(cats)];
+    }
+
+    function renderFilterTabs() {
+      const container = document.getElementById("filterTabs");
+      const categories = getCategories();
+
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        const activeClasses = isActive
+          ? "bg-dentalBlue-600 text-white shadow-sm border-dentalBlue-600"
+          : "bg-white text-slate-600 hover:bg-dentalBlue-50 border-slate-200";
+        return `
+          <button
+            onclick="filterServices('${cat}')"
+            class="px-5 py-2.5 rounded-full text-sm font-semibold border transition ${activeClasses}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.filterServices = function (category) {
+      activeCategory = category;
+      renderFilterTabs();
+      renderServiceCards();
+    };
+
+    function renderServiceCards() {
+      const grid = document.getElementById("servicesGrid");
+      const filtered = activeCategory === "All"
+        ? dentalServices
+        : dentalServices.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-slate-100 hover:shadow-soft hover:border-dentalBlue-200 transition flex flex-col justify-between">
+          <div>
+            <div class="relative h-52 bg-dentalBlue-50 overflow-hidden">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                onerror="this.onerror=null;this.src=SVG_PLACEHOLDER;"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-dentalBlue-800 shadow-xs">
+                ${item.category}
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-lg text-dentalBlue-900 leading-snug">${item.name}</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">${item.description}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button
+              onclick="bookSpecificService('${item.category}', '${item.id}')"
+              class="w-full py-3 px-4 rounded-xl bg-dentalBlue-50 hover:bg-dentalBlue-600 text-dentalBlue-700 hover:text-white font-semibold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>Book This Treatment</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function initFormDropdowns() {
+      const categorySelect = document.getElementById("categorySelect");
+      const uniqueCategories = Array.from(new Set(dentalServices.map(s => s.category)));
+
+      categorySelect.innerHTML = uniqueCategories.map(cat =>
+        `<option value="${cat}">${cat}</option>`
+      ).join("");
+
+      populateServiceDropdown();
+    }
+
+    window.populateServiceDropdown = function (preselectedServiceId = null) {
+      const selectedCategory = document.getElementById("categorySelect").value;
+      const serviceSelect = document.getElementById("serviceSelect");
+
+      const matchingServices = dentalServices.filter(s => s.category === selectedCategory);
+      serviceSelect.innerHTML = matchingServices.map(s =>
+        `<option value="${s.name}">${s.name}</option>`
+      ).join("");
+
+      if (preselectedServiceId) {
+        const targetService = matchingServices.find(s => s.id === preselectedServiceId);
+        if (targetService) {
+          serviceSelect.value = targetService.name;
+        }
+      }
+    };
+
+    window.bookSpecificService = function (category, serviceId) {
+      navigateTo("booking");
+      const categorySelect = document.getElementById("categorySelect");
+      categorySelect.value = category;
+      populateServiceDropdown(serviceId);
+    };
+
+    // Handle Booking Submission: Save to Firestore Cloud & Open WhatsApp/SMS
+    window.handleBookingSubmit = async function (channel) {
+      const form = document.getElementById("bookingForm");
+      if (!form.reportValidity()) return;
+
+      const waBtn = document.getElementById("submitWhatsAppBtn");
+      const smsBtn = document.getElementById("submitSmsBtn");
+      waBtn.disabled = true;
+      smsBtn.disabled = true;
+
+      try {
+        const name = document.getElementById("patientName").value.trim();
+        const phone = document.getElementById("patientPhone").value.trim();
+        const category = document.getElementById("categorySelect").value;
+        const procedure = document.getElementById("serviceSelect").value;
+        const date = document.getElementById("preferredDate").value;
+        const time = document.getElementById("preferredTime").value;
+        const notes = document.getElementById("patientNotes").value.trim();
+
+        const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+        const newBookingId = "NDC-" + randomSuffix;
+        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const bookingRecord = {
+          id: newBookingId,
+          name,
+          phone,
+          category,
+          procedure,
+          date,
+          time,
+          notes: notes || "No additional notes provided.",
+          status: "Confirmed",
+          cancelReason: "",
+          cancelledAt: "",
+          createdAt: nowTime,
+          timestamp: Date.now()
+        };
+
+        await createBookingRecord(bookingRecord);
+
+        const noticeBox = document.getElementById("bookingSavedNotice");
+        noticeBox.textContent = `Appointment ${newBookingId} confirmed and synced for ${name} (${date}, ${time}). Opening ${channel === "sms" ? "SMS" : "WhatsApp"}...`;
+        noticeBox.classList.remove("hidden");
+
+        form.reset();
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("preferredDate").value = today;
+        populateServiceDropdown();
+
+        if (channel === "sms") {
+          const smsBody = `Nadesh Dental Clinic Appointment (${newBookingId}): Patient ${name} (${phone}), ${procedure}, Date: ${date}, Slot: ${time}${notes ? ", Notes: " + notes : ""}.`;
+          window.location.href = buildSmsUrl("+" + CLINIC_PHONE, smsBody);
+        } else {
+          const messageLines = [
+            "*New Dental Appointment Request*",
+            `*Booking ID:* ${newBookingId}`,
+            "*Clinic:* Nadesh Dental Clinic, Nagercoil",
+            "------------------------------",
+            `*Patient Name:* ${name}`,
+            `*Contact Number:* ${phone}`,
+            `*Category:* ${category}`,
+            `*Treatment:* ${procedure}`,
+            `*Preferred Date:* ${date}`,
+            `*Preferred Time:* ${time}`,
+            notes ? `*Notes:* ${notes}` : null
+          ].filter(Boolean);
+
+          const whatsappUrl = `https://wa.me/${CLINIC_PHONE}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+      } catch (error) {
+        alert("Unable to save appointment. Please check your internet connection and Firestore Rules.");
+        console.error(error);
+      } finally {
+        waBtn.disabled = false;
+        smsBtn.disabled = false;
+      }
+    };
+
+    // --- PATIENT BOOKING TRACKER & CANCELLATION NOTIFICATION VIEW ---
+    window.renderPatientStatusResults = function () {
+      const queryText = (document.getElementById("patientLookupInput")?.value || "").trim().toLowerCase();
+      const container = document.getElementById("patientStatusResults");
+
+      const matching = queryText
+        ? liveBookings.filter(b =>
+            (b.id || "").toLowerCase().includes(queryText) ||
+            (b.phone || "").toLowerCase().includes(queryText) ||
+            (b.name || "").toLowerCase().includes(queryText)
+          )
+        : liveBookings;
+
+      if (matching.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-8 rounded-3xl border border-slate-100 text-center text-slate-500 text-sm">
+            No appointments found${queryText ? ` matching "<strong>${queryText}</strong>"` : ""}.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matching.map(b => {
+        const isCancelled = b.status === "Cancelled";
+        const isCompleted = b.status === "Completed";
+
+        let statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-calmGreen-50 text-calmGreen-700 border border-calmGreen-200">Confirmed</span>`;
+        if (isCancelled) {
+          statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">Cancelled by Clinic</span>`;
+        } else if (isCompleted) {
+          statusBadge = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-dentalBlue-50 text-dentalBlue-700 border border-dentalBlue-200">Completed</span>`;
+        }
+
+        const cancellationNoticeHtml = isCancelled
+          ? `
+            <div class="mt-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm space-y-2">
+              <div class="flex items-center gap-2 font-bold text-red-700">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <span>Cancellation Notification (${b.cancelledAt || "Updated by Admin"})</span>
+              </div>
+              <p class="text-red-800">Dear <strong>${b.name}</strong>, your appointment at Nadesh Dental Clinic was cancelled. <strong>Reason:</strong> ${b.cancelReason || "Clinic schedule change."}</p>
+              <div class="pt-1 flex flex-wrap gap-2">
+                <button onclick="navigateTo('booking')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition">
+                  Book New Time Slot
+                </button>
+                <a href="tel:+919488389779" class="px-3.5 py-2 rounded-xl bg-white border border-red-200 text-red-700 font-semibold text-xs hover:bg-red-100/50 transition">
+                  Call Clinic: +91 94883 89779
+                </a>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <div class="bg-white p-6 rounded-3xl shadow-card border ${isCancelled ? "border-red-200" : "border-slate-100"}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold text-dentalBlue-700 bg-dentalBlue-50 px-2.5 py-1 rounded-lg">${b.id}</span>
+                  ${statusBadge}
+                </div>
+                <h3 class="font-heading font-bold text-lg text-dentalBlue-900 mt-2">${b.name}</h3>
+                <p class="text-xs text-slate-500">${b.phone}</p>
+              </div>
+              <div class="sm:text-right text-xs space-y-1">
+                <p class="font-semibold text-slate-800">${b.procedure}</p>
+                <p class="text-calmGreen-700 font-medium">${b.date} • ${b.time}</p>
+              </div>
+            </div>
+            ${cancellationNoticeHtml}
+          </div>
+        `;
+      }).join("");
+    };
+
+    // --- ADMIN PORTAL LOGIC ---
+    function syncAdminView() {
+      const isLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+      const loginView = document.getElementById("adminLoginView");
+      const dashboardView = document.getElementById("adminDashboardView");
+
+      if (isLoggedIn) {
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        renderAdminDashboard();
+      } else {
+        loginView.classList.remove("hidden");
+        dashboardView.classList.add("hidden");
+      }
+    }
+
+    window.handleAdminLogin = function (event) {
+      event.preventDefault();
+      const user = document.getElementById("adminUsername").value.trim();
+      const pass = document.getElementById("adminPassword").value.trim();
+      const errorBox = document.getElementById("adminLoginError");
+
+      if (user === "admin" && pass === "nadesh123") {
+        errorBox.classList.add("hidden");
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+        syncAdminView();
+      } else {
+        errorBox.classList.remove("hidden");
+      }
+    };
+
+    window.handleAdminLogout = function () {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      document.getElementById("adminUsername").value = "";
+      document.getElementById("adminPassword").value = "";
+      syncAdminView();
+    };
+
+    function renderAdminDashboard() {
+      const todayStr = new Date().toISOString().split("T")[0];
+
+      document.getElementById("statTotalBookings").textContent = liveBookings.length;
+      document.getElementById("statTodayBookings").textContent = liveBookings.filter(b => b.date === todayStr).length;
+      document.getElementById("statRootCanalCount").textContent = liveBookings.filter(b => b.category === "Root Canal").length;
+      document.getElementById("statCancelledCount").textContent = liveBookings.filter(b => b.status === "Cancelled").length;
+
+      renderAdminBookingsTable();
+    }
+
+    window.renderAdminBookingsTable = function () {
+      const queryText = (document.getElementById("adminSearchInput")?.value || "").toLowerCase();
+      const statusFilter = document.getElementById("adminStatusFilter")?.value || "All";
+      const tbody = document.getElementById("adminBookingsBody");
+
+      const filtered = liveBookings.filter(b => {
+        const matchesStatus = statusFilter === "All" || b.status === statusFilter;
+        const matchesQuery =
+          (b.name || "").toLowerCase().includes(queryText) ||
+          (b.phone || "").toLowerCase().includes(queryText) ||
+          (b.procedure || "").toLowerCase().includes(queryText) ||
+          (b.id || "").toLowerCase().includes(queryText);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-slate-500">
+              No patient appointments found.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        let badgeClass = "bg-calmGreen-50 text-calmGreen-700 border-calmGreen-200";
+        if (b.status === "Completed") badgeClass = "bg-dentalBlue-50 text-dentalBlue-700 border-dentalBlue-200";
+        if (b.status === "Cancelled") badgeClass = "bg-red-50 text-red-700 border-red-200";
+
+        const cancelNoteDisplay = b.status === "Cancelled" && b.cancelReason
+          ? `<p class="text-[11px] text-red-600 font-medium mt-1">Cancelled: ${b.cancelReason}</p>`
+          : "";
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-4 px-5 font-mono text-xs font-bold text-dentalBlue-700 whitespace-nowrap">
+              ${b.id}
+              <span class="block font-sans font-normal text-slate-400 mt-0.5">Logged ${b.createdAt || ""}</span>
+            </td>
+            <td class="py-4 px-5">
+              <p class="font-semibold text-slate-900">${b.name}</p>
+              <a href="tel:${b.phone}" class="text-xs text-dentalBlue-600 hover:underline">${b.phone}</a>
+            </td>
+            <td class="py-4 px-5">
+              <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 mb-1">${b.category}</span>
+              <p class="text-xs text-slate-700 font-medium">${b.procedure}</p>
+            </td>
+            <td class="py-4 px-5 whitespace-nowrap">
+              <p class="font-semibold text-slate-800 text-xs">${b.date}</p>
+              <p class="text-xs text-calmGreen-700 font-medium mt-0.5">${b.time}</p>
+            </td>
+            <td class="py-4 px-5 max-w-xs">
+              <p class="text-xs text-slate-600 line-clamp-2">${b.notes}</p>
+              ${cancelNoteDisplay}
+            </td>
+            <td class="py-4 px-5 whitespace-nowrap">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+                ${b.status}
+              </span>
+            </td>
+            <td class="py-4 px-5 text-right whitespace-nowrap space-x-1">
+              ${b.status !== "Completed" && b.status !== "Cancelled" ? `
+                <button
+                  onclick="updateBookingStatus('${b.id}', 'Completed')"
+                  title="Mark Completed"
+                  class="px-2.5 py-1.5 rounded-lg bg-dentalBlue-50 hover:bg-dentalBlue-600 text-dentalBlue-700 hover:text-white text-xs font-semibold transition"
+                >
+                  Complete
+                </button>
+              ` : ""}
+              ${b.status !== "Cancelled" ? `
+                <button
+                  onclick="openCancelModal('${b.id}')"
+                  title="Cancel Appointment & Notify Patient"
+                  class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-600 text-amber-700 hover:text-white text-xs font-semibold transition"
+                >
+                  Cancel &amp; Notify
+                </button>
+              ` : `
+                <button
+                  onclick="sendWhatsAppCancellationNotice('${b.id}')"
+                  title="Send WhatsApp Cancellation Notice"
+                  class="px-2.5 py-1.5 rounded-lg bg-calmGreen-50 hover:bg-calmGreen-600 text-calmGreen-700 hover:text-white text-xs font-semibold transition"
+                >
+                  WhatsApp
+                </button>
+                <button
+                  onclick="sendSmsCancellationNotice('${b.id}')"
+                  title="Send SMS Cancellation Notice"
+                  class="px-2.5 py-1.5 rounded-lg bg-dentalBlue-50 hover:bg-dentalBlue-600 text-dentalBlue-700 hover:text-white text-xs font-semibold transition"
+                >
+                  SMS
+                </button>
+              `}
+              <button
+                onclick="deleteBooking('${b.id}')"
+                title="Delete Record"
+                class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-semibold transition"
+              >
+                Remove
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    // --- CANCELLATION MODAL & PATIENT NOTIFICATION HANDLERS ---
+    window.openCancelModal = function (bookingId) {
+      const target = liveBookings.find(b => b.id === bookingId);
+      if (!target) return;
+
+      pendingCancelBookingId = bookingId;
+      document.getElementById("cancelModalSummary").innerHTML = `
+        <p><strong class="text-dentalBlue-900">Patient:</strong> ${target.name} (${target.phone})</p>
+        <p><strong class="text-dentalBlue-900">Booking ID:</strong> ${target.id} • ${target.procedure}</p>
+        <p><strong class="text-dentalBlue-900">Scheduled:</strong> ${target.date} (${target.time})</p>
+      `;
+
+      document.getElementById("cancelReasonSelect").selectedIndex = 0;
+      document.getElementById("cancelReasonInput").value = document.getElementById("cancelReasonSelect").value;
+      document.getElementById("cancelModal").classList.remove("hidden");
+    };
+
+    window.closeCancelModal = function () {
+      pendingCancelBookingId = null;
+      document.getElementById("cancelModal").classList.add("hidden");
+    };
+
+    window.syncCancelReasonInput = function () {
+      const selectVal = document.getElementById("cancelReasonSelect").value;
+      const inputEl = document.getElementById("cancelReasonInput");
+      if (selectVal === "Custom") {
+        inputEl.value = "";
+        inputEl.placeholder = "Enter cancellation message for the patient...";
+        inputEl.focus();
+      } else {
+        inputEl.value = selectVal;
+      }
+    };
+
+    window.confirmCancelAndNotify = async function (channel) {
+      if (!pendingCancelBookingId) return;
+
+      const reason = document.getElementById("cancelReasonInput").value.trim() || "Clinic schedule adjustment.";
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const targetId = pendingCancelBookingId;
+
+      await modifyBookingRecord(targetId, {
+        status: "Cancelled",
+        cancelReason: reason,
+        cancelledAt: nowTime
+      });
+
+      closeCancelModal();
+
+      if (channel === "whatsapp") {
+        sendWhatsAppCancellationNotice(targetId);
+      } else if (channel === "sms") {
+        sendSmsCancellationNotice(targetId);
+      }
+    };
+
+    window.sendWhatsAppCancellationNotice = function (bookingId) {
+      const b = liveBookings.find(item => item.id === bookingId);
+      if (!b) return;
+
+      const patientWaNumber = formatPhoneForWhatsApp(b.phone);
+      const messageLines = [
+        "*Nadesh Dental Clinic — Appointment Cancellation Notice*",
+        "--------------------------------------------------",
+        `Dear *${b.name}*,`,
+        `We regret to inform you that your dental appointment (*${b.id}*) has been *cancelled* by our clinic.`,
+        "",
+        `*Scheduled Date:* ${b.date}`,
+        `*Time Slot:* ${b.time}`,
+        `*Treatment:* ${b.procedure}`,
+        `*Reason:* ${b.cancelReason || "Schedule adjustment"}`,
+        "",
+        "Please reply to this message or call *+91 94883 89779* to reschedule at your convenience.",
+        "— *Nadesh Dental Clinic, Simon Nagar, Nagercoil*"
+      ];
+
+      const whatsappUrl = `https://wa.me/${patientWaNumber}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    };
+
+    window.sendSmsCancellationNotice = function (bookingId) {
+      const b = liveBookings.find(item => item.id === bookingId);
+      if (!b) return;
+
+      const smsText = `Nadesh Dental Clinic: Dear ${b.name}, your appointment (${b.id}) on ${b.date} (${b.time}) for ${b.procedure} has been cancelled. Reason: ${b.cancelReason || "Schedule adjustment"}. Call +91 94883 89779 to reschedule.`;
+      window.location.href = buildSmsUrl(b.phone, smsText);
+    };
+
+    window.updateBookingStatus = async function (bookingId, newStatus) {
+      await modifyBookingRecord(bookingId, { status: newStatus });
+    };
+
+    window.deleteBooking = async function (bookingId) {
+      await removeBookingRecord(bookingId);
+    };
+
+    // Initialize Application
+    document.addEventListener("DOMContentLoaded", () => {
+      const dateInput = document.getElementById("preferredDate");
+      if (dateInput) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.setAttribute("min", today);
+        dateInput.value = today;
+      }
+
+      renderFilterTabs();
+      renderServiceCards();
+      initFormDropdowns();
+      initCloudDatabase();
+    });
+  </script>
+</body>
+</html>
